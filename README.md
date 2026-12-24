@@ -2,6 +2,16 @@
 
 A vintage editorial holiday storefront featuring Christmas trees, ornaments, and curated festive gifts with Rupee (`₹`) pricing, interactive antigravity snowfall, a workshop dashboard sidebar, product detail views, and a postal checkout ledger.
 
+## The Problem
+- Generic holiday e-commerce templates often feel cluttered, lack local relevance (USD-only pricing and Western-only gift catalogs), and drop cart state or break across pages without a heavy framework or backend.
+- Static design exports look polished on desktop only, lack interactive browsing (filtering, search, product details, and live cart math), and rarely feel memorable or festive.
+
+## What We Solved
+- **Curated Storefront for Indian & Global Shoppers:** Converted all pricing to Indian Rupees (`₹`) with `en-IN` formatting, a `₹12,000` complimentary shipping tracker, and added artisanal Indian festive gifts (*Darjeeling Chai & Brass Kettle*, *Jaipur Block-Print Stocking & Throw*, and *Kashmiri Walnut Spice & Nutcracker Box*) with studio photography.
+- **Zero-Backend End-to-End Flow:** Wired `index.html`, `product.html`, and `checkout.html` with `localStorage` persistence so cart items, quantities, gift notes, and dispatch postage (`₹0` standard / `₹1,990` express) stay synced through checkout confirmation.
+- **Workshop Dashboard & Discovery:** Added a responsive left sidebar (`#left-sidebar`) with live bag stats, navigation links, and instant collection filters (`Indian Artisans`, `On Sale`, `In Stock Only`) alongside category tabs and live search.
+- **Tactile Festive Polish Without Bloat:** Built with pure HTML, Tailwind CDN, vintage serif typography (`Playfair Display` + `EB Garamond`), staggered CSS `pageEnter` motion, an animated Santa sleigh in the hero frame, and a `pointer-events-none` antigravity snowfall canvas that reacts to cursor movement without blocking clicks.
+
 ## How to Open & Run
 
 ### Option 1: Clone and Run Locally
