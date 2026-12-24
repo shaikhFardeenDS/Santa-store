@@ -1,0 +1,993 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santa Store — PS 01</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6126c2061c17c064===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#A81822',
+        'light-on-primary': '#FFFBF9',
+        'light-primary-container': '#FCE8E6',
+        'light-on-primary-container': '#6D0C13',
+        'light-secondary': '#1B4D38',
+        'light-on-secondary': '#FFFBF9',
+        'light-secondary-container': '#E4EFE9',
+        'light-on-secondary-container': '#133A2A',
+        'light-tertiary': '#B88A36',
+        'light-on-tertiary': '#2B2B2B',
+        'light-brass-ink': '#7A5612',
+        'light-surface': '#FAF0EC',
+        'light-surface-container-low': '#F5E6E1',
+        'light-surface-container': '#EDD8D2',
+        'light-surface-container-high': '#E3C7BF',
+        'light-surface-paper': '#FFFBF9',
+        'light-on-surface': '#2A1214',
+        'light-on-surface-muted': '#6B3D40',
+        'light-outline': '#D9BEB7',
+        'light-outline-strong': '#A81822',
+        'light-error': '#A81822',
+        'light-on-error': '#FFFBF9',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'Georgia', 'serif'],
+        'headline': ['"Playfair Display"', 'Georgia', 'serif'],
+        'title': ['"EB Garamond"', 'Georgia', 'serif'],
+        'body': ['"EB Garamond"', 'Georgia', 'serif'],
+        'label': ['"EB Garamond"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes santaFly {
+      0%   { transform: translateX(-220px) translateY(0px); }
+      25%  { transform: translateX(220px) translateY(-10px); }
+      50%  { transform: translateX(520px) translateY(4px); }
+      75%  { transform: translateX(760px) translateY(-8px); }
+      100% { transform: translateX(1020px) translateY(0px); }
+    }
+    .santa-fly { animation: santaFly 11s linear infinite; }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter { animation: pageEnter 500ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .page-enter-delay-1 { animation-delay: 60ms; }
+    .page-enter-delay-2 { animation-delay: 130ms; }
+    .page-enter-delay-3 { animation-delay: 200ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .santa-fly { animation: none; transform: translateX(35%); }
+      .page-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Compact Single-Row Header -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary border-b border-light-on-primary-container">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl min-h-16 py-2 lg:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-gutter-sm lg:gap-gutter-lg">
+        <!-- Mobile Sidebar Toggle + Wordmark + Mini Santa -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open store dashboard sidebar" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-on-primary/40 text-light-on-primary hover:bg-light-on-primary/15">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary rounded-sm">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <circle cx="16" cy="17" r="10" fill="#F6F0E4"/>
+            <path d="M6 14C6 8.5 10.5 4 16 4C21.5 4 26 8.5 26 14H6Z" fill="#B91C1C"/>
+            <rect x="5" y="12.5" width="22" height="3.2" rx="1.6" fill="#F6F0E4"/>
+            <circle cx="24" cy="6" r="2.4" fill="#F6F0E4"/>
+            <path d="M7.5 18.5C7.5 24 11.3 28 16 28C20.7 28 24.5 24 24.5 18.5C22.2 20 19.3 20.8 16 20.8C12.7 20.8 9.8 20 7.5 18.5Z" fill="#F6F0E4"/>
+            <circle cx="13" cy="16.5" r="1.1" fill="#2B231D"/>
+            <circle cx="19" cy="16.5" r="1.1" fill="#2B231D"/>
+            <circle cx="16" cy="18.2" r="1.5" fill="#7C2324"/>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary tracking-tight">Santa Store</span>
+        </a>
+        </div>
+
+        <!-- Inline Search -->
+        <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-full lg:w-64 shrink-0 order-3 lg:order-2">
+          <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search catalogue</span>
+          <span class="material-symbols-outlined absolute left-2.5 text-body-lg text-light-on-surface-muted pointer-events-none" aria-hidden="true">search</span>
+          <input id="search-input" type="search" placeholder="Search catalogue..." class="w-full rounded border border-light-on-primary/30 bg-light-surface-paper pl-8 pr-gutter-sm py-1.5 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-on-primary focus:outline-none focus:ring-0">
+        </label>
+
+        <!-- 4 Category Filters -->
+        <nav aria-label="Catalogue categories" class="flex flex-wrap items-center gap-gutter-xs w-full lg:w-auto order-4 lg:order-3">
+          <button type="button" data-filter="All" class="filter-btn px-gutter-md py-1.5 rounded font-label text-label-md transition-colors duration-state-change bg-light-secondary text-light-on-secondary">
+            <span data-design-text-token="label-md">All</span>
+          </button>
+          <button type="button" data-filter="Trees" class="filter-btn px-gutter-md py-1.5 rounded font-label text-label-md transition-colors duration-state-change text-light-on-primary hover:bg-light-on-primary/15">
+            <span data-design-text-token="label-md">Trees</span>
+          </button>
+          <button type="button" data-filter="Ornaments" class="filter-btn px-gutter-md py-1.5 rounded font-label text-label-md transition-colors duration-state-change text-light-on-primary hover:bg-light-on-primary/15">
+            <span data-design-text-token="label-md">Ornaments</span>
+          </button>
+          <button type="button" data-filter="Gifts" class="filter-btn px-gutter-md py-1.5 rounded font-label text-label-md transition-colors duration-state-change text-light-on-primary hover:bg-light-on-primary/15">
+            <span data-design-text-token="label-md">Gifts</span>
+          </button>
+        </nav>
+
+        <!-- Quiet Bag Trigger -->
+        <button id="open-bag-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="order-2 lg:order-4 inline-flex items-center justify-center border border-light-surface-paper bg-light-surface-paper text-light-primary rounded px-gutter-md py-1.5 font-label text-label-md transition-colors duration-state-change hover:bg-light-secondary hover:text-light-on-secondary hover:border-light-secondary shrink-0 tabular-nums">
+          <span id="bag-trigger-label" data-design-text-token="label-md">Bag (2)</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="top" class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section flex flex-col lg:flex-row gap-gutter-xl items-start">
+
+      <!-- Left Sidebar: Dashboard, Navigation & Collections -->
+      <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-secondary/35 lg:hidden"></div>
+      <aside id="left-sidebar" aria-label="Store dashboard and navigation" class="hidden lg:flex page-enter page-enter-delay-1 fixed lg:sticky top-0 lg:top-24 left-0 z-50 lg:z-10 w-64 lg:w-60 shrink-0 min-h-screen lg:min-h-0 bg-light-surface-paper border-r lg:border border-light-outline lg:border-t-4 lg:border-t-light-primary lg:rounded p-gutter-md flex-col gap-gutter-lg overflow-y-auto">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline">
+          <div>
+            <span class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider">Workshop Ledger</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Dashboard</h2>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline text-light-on-surface hover:border-light-outline-strong">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+
+        <!-- Live Workshop Stats -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-light-surface border border-light-outline rounded-sm p-gutter-sm">
+            <span class="block font-label text-label-sm text-light-on-surface-muted uppercase">In Bag</span>
+            <span id="dash-bag-qty" class="font-headline text-headline-sm text-light-primary tabular-nums">2</span>
+          </div>
+          <div class="bg-light-surface border border-light-outline rounded-sm p-gutter-sm">
+            <span class="block font-label text-label-sm text-light-on-surface-muted uppercase">Bag Total</span>
+            <span id="dash-bag-total" class="font-headline text-headline-sm text-light-on-surface tabular-nums">&#8377;15,280</span>
+          </div>
+          <div class="col-span-2 bg-light-secondary-container/60 border border-light-secondary/25 rounded-sm p-gutter-sm flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface">Crate Shipping</span>
+            <span id="dash-shipping" class="font-label text-label-sm text-light-secondary uppercase">Unlocked</span>
+          </div>
+        </div>
+
+        <!-- Store Navigation -->
+        <nav aria-label="Store sections" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider mb-gutter-xs">Navigation</span>
+          <a href="#top" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">dashboard</span>
+            <span>Storefront</span>
+          </a>
+          <a href="#catalogue-grid" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">inventory_2</span>
+            <span>Winter Provisioning (9)</span>
+          </a>
+          <a href="product.html?id=darjeeling-chai-set" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-md text-light-tertiary" aria-hidden="true">featured_seasonal_and_gifts</span>
+            <span>Featured Gift</span>
+          </a>
+          <a href="checkout.html" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">local_shipping</span>
+            <span>Postal Checkout</span>
+          </a>
+        </nav>
+
+        <!-- Quick Collections -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline">
+          <span class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider mb-gutter-xs">Collections</span>
+          <button type="button" data-collection="all" class="collection-btn flex items-center justify-between px-gutter-sm py-1.5 rounded font-body text-body-md bg-light-secondary text-light-on-secondary text-left transition-colors">
+            <span>All Goods</span>
+            <span class="font-label text-label-sm tabular-nums">9</span>
+          </button>
+          <button type="button" data-collection="india" class="collection-btn flex items-center justify-between px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container text-left transition-colors">
+            <span>Indian Artisans</span>
+            <span class="font-label text-label-sm tabular-nums">3</span>
+          </button>
+          <button type="button" data-collection="sale" class="collection-btn flex items-center justify-between px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container text-left transition-colors">
+            <span>On Sale</span>
+            <span class="font-label text-label-sm tabular-nums">2</span>
+          </button>
+          <button type="button" data-collection="instock" class="collection-btn flex items-center justify-between px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container text-left transition-colors">
+            <span>In Stock Only</span>
+            <span class="font-label text-label-sm tabular-nums">8</span>
+          </button>
+        </div>
+
+        <!-- Dispatch Status -->
+        <div class="mt-auto bg-light-primary-container/60 border border-light-primary/20 rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">North Pole Post</span>
+          <p class="font-body text-body-sm text-light-on-surface-muted">Dispatch No. 01 active · Sleigh departure 18:00 IST.</p>
+        </div>
+      </aside>
+
+      <main class="flex-1 min-w-0 w-full flex flex-col gap-gutter-xl md:gap-section">
+
+      <!-- Asymmetric Editorial Hero -->
+      <section aria-labelledby="hero-heading" class="page-enter page-enter-delay-2 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center bg-light-primary-container/60 border border-light-primary/20 rounded p-gutter-md md:p-gutter-lg">
+        <div class="md:col-span-5 flex flex-col items-start gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-block w-6 h-0.5 bg-light-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Winter Dispatch · No. 01</span>
+          </div>
+          <h1 id="hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+            Holiday Goods From Santa&#39;s Workshop
+          </h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted text-pretty max-w-prose">
+            Heirloom tabletop firs, mouth-blown glass finials, and turned brass keepsakes dispatched directly from small family ateliers.
+          </p>
+          <a href="#catalogue-grid" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary rounded px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-strong">
+            <span data-design-text-token="label-lg">Browse Winter Issue</span>
+          </a>
+        </div>
+
+        <div class="md:col-span-7">
+          <figure class="bg-light-surface-paper border border-light-outline border-t-4 border-t-light-primary rounded p-gutter-md">
+            <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-light-outline bg-light-surface">
+              <img src="images/hero_atelier.jpg" alt="Framed flat-vector editorial illustration of an evergreen spruce branch, brass candlestick, and crimson parcel" class="w-full h-full object-cover" data-stitch-original-src="fda535213df3184e===../../images/hero_atelier.jpg">
+              <!-- Animated Santa & Sleigh -->
+              <div class="santa-fly pointer-events-none absolute top-[10%] left-0 z-10" aria-hidden="true">
+                <svg width="180" height="56" viewBox="0 0 180 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Reins -->
+                  <path d="M58 34 L126 24" stroke="#8C6B32" stroke-width="1.2" stroke-dasharray="2 2"/>
+                  <!-- Sleigh -->
+                  <path d="M12 36 C12 42 18 44 28 44 L54 44 C60 44 64 40 64 34 L54 34 L50 38 L22 38 L18 28 L12 28 Z" fill="#7C2324"/>
+                  <path d="M10 47 L58 47 C64 47 68 43 68 39" stroke="#8C6B32" stroke-width="2.2" stroke-linecap="round"/>
+                  <!-- Gift Sack -->
+                  <circle cx="26" cy="31" r="7" fill="#2B3E35"/>
+                  <!-- Santa -->
+                  <circle cx="42" cy="28" r="6" fill="#7C2324"/>
+                  <circle cx="42" cy="20" r="4.5" fill="#F6F0E4"/>
+                  <path d="M38 18 C38 13 46 13 46 18 Z" fill="#7C2324"/>
+                  <circle cx="47" cy="14" r="1.8" fill="#F6F0E4"/>
+                  <path d="M38 22 C39 26 45 26 46 22 Z" fill="#F6F0E4"/>
+                  <!-- Reindeer 1 (back) -->
+                  <g transform="translate(92,14)">
+                    <ellipse cx="14" cy="16" rx="9" ry="4.5" fill="#6E5019"/>
+                    <circle cx="23" cy="10" r="3.5" fill="#6E5019"/>
+                    <path d="M23 7 L21 2 M23 7 L26 2" stroke="#2B231D" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M8 19 L4 26 M19 19 L25 25" stroke="#6E5019" stroke-width="1.8" stroke-linecap="round"/>
+                  </g>
+                  <!-- Reindeer 2 (lead) -->
+                  <g transform="translate(128,10)">
+                    <ellipse cx="14" cy="16" rx="9.5" ry="4.8" fill="#5C4F43"/>
+                    <circle cx="24" cy="10" r="3.6" fill="#5C4F43"/>
+                    <circle cx="27.5" cy="10.5" r="1.4" fill="#B91C1C"/>
+                    <path d="M24 7 L22 2 M24 7 L27 2" stroke="#2B231D" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M8 19 L3 26 M19 19 L26 25" stroke="#5C4F43" stroke-width="1.8" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <figcaption class="flex items-center justify-between pt-gutter-sm mt-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Plate I — Evergreen bough, chamberstick &amp; solstice parcel</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-0.5 rounded-sm uppercase tracking-wider">Archival Edition</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 3-Column Catalogue Grid -->
+      <section aria-labelledby="catalogue-heading" id="catalogue-grid" class="page-enter page-enter-delay-3 flex flex-col gap-gutter-lg">
+        <div class="flex items-baseline justify-between border-b-2 border-light-primary pb-gutter-md">
+          <h2 id="catalogue-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Winter Provisioning</h2>
+          <span id="results-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary tabular-nums">9 items</span>
+        </div>
+
+        <div id="catalog-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Cards rendered by script -->
+        </div>
+
+        <!-- Clean Empty Search State -->
+        <div id="catalog-empty" hidden class="border border-light-outline bg-light-surface-paper rounded p-section flex flex-col items-center justify-center text-center gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-lg text-light-on-surface-muted" aria-hidden="true">inventory_2</span>
+          <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">No catalogue entries match your search.</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Try clearing your search term or switching back to all categories.</p>
+          <button id="clear-filters-btn" type="button" class="border border-light-outline-strong bg-light-surface text-light-on-surface rounded px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-secondary hover:text-light-on-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Show All Items</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+    </div>
+
+    <!-- Editorial Footer -->
+    <footer class="border-t-2 border-t-light-primary bg-light-secondary text-light-on-secondary mt-auto">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row gap-gutter-sm items-center justify-between text-center sm:text-left">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary">Santa Store · Issue PS 01 · Printed on 100% Cotton Newsprint</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary uppercase tracking-wider">Complimentary Crate Shipping Over &#8377;12,000</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Slide-Over Bag Drawer Backdrop -->
+  <div id="bag-backdrop" hidden class="fixed inset-0 z-40 bg-light-secondary/35 transition-opacity duration-surface-enter"></div>
+
+  <!-- Slide-Over Bag Drawer -->
+  <aside id="bag-drawer" hidden data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="bag-drawer-title" role="dialog" aria-modal="true" class="fixed top-0 right-0 z-50 w-full max-w-md min-h-screen bg-light-surface text-light-on-surface border-l border-light-outline flex flex-col justify-between">
+    <div>
+      <!-- Drawer Header -->
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-light-outline">
+        <h2 id="bag-drawer-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">Your Bag (2)</h2>
+        <button id="close-bag-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close bag drawer" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline text-light-on-surface hover:border-light-outline-strong hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </header>
+
+      <!-- Shipping Threshold Bar -->
+      <div id="shipping-bar-wrap" class="px-gutter-lg py-gutter-md border-b border-light-outline bg-light-surface-container-low">
+        <div class="flex items-center justify-between mb-gutter-xs">
+          <span id="shipping-status-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Complimentary crate shipping unlocked (&#8377;12,000+)</span>
+          <span id="shipping-amount-text" data-design-text-token="label-sm" class="font-label text-label-sm text-light-brass-ink tabular-nums">100%</span>
+        </div>
+        <div class="w-full h-1.5 bg-light-surface-container-high rounded-full overflow-hidden">
+          <div id="shipping-progress-fill" class="h-full bg-light-secondary transition-all duration-surface-enter" style="width: 100%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Body: Item Rows + Gift Note OR Empty State OR Reserved State -->
+    <div id="bag-content-area" class="flex-1 overflow-y-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-lg">
+      <div id="bag-items-list" class="flex flex-col divide-y divide-light-outline">
+        <!-- Populated by script -->
+      </div>
+
+      <div id="gift-note-wrap" class="pt-gutter-sm">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Gift note (optional)</span>
+          <input id="gift-note-input" type="text" placeholder="Warmest wishes for the winter solstice..." class="w-full rounded border border-light-outline bg-light-surface-paper px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-outline-strong focus:outline-none focus:ring-0">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Hand-stamped on cream cotton card stock.</span>
+        </label>
+      </div>
+
+      <!-- Clean Empty Bag State -->
+      <div id="bag-empty-state" hidden class="py-section flex flex-col items-center justify-center text-center gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-lg text-light-on-surface-muted" aria-hidden="true">shopping_bag</span>
+        <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Your bag is empty</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Select trees, ornaments, or gifts from the winter catalogue to begin your reservation.</p>
+        <button id="empty-browse-btn" type="button" class="border border-light-outline-strong bg-light-surface text-light-on-surface rounded px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-secondary hover:text-light-on-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Browse Catalogue</span>
+        </button>
+      </div>
+
+      <!-- Clean Reservation Confirmation State -->
+      <div id="bag-reserved-state" hidden class="py-section flex flex-col items-center justify-center text-center gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-lg text-light-secondary" aria-hidden="true">verified</span>
+        <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Order Reserved</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Your winter crate has been assigned to Dispatch No. 01. A ledger confirmation is ready.</p>
+        <button id="reserved-continue-btn" type="button" class="border border-light-outline-strong bg-light-surface text-light-on-surface rounded px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-secondary hover:text-light-on-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Return to Catalogue</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <footer id="bag-footer" class="px-gutter-lg py-gutter-md border-t border-light-outline bg-light-surface-container-low flex flex-col gap-gutter-md">
+      <div class="flex items-baseline justify-between">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Subtotal</span>
+        <span id="bag-subtotal" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">&#8377;15,280</span>
+      </div>
+      <button id="reserve-order-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary rounded px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-strong">
+        <span data-design-text-token="label-lg">Reserve Order</span>
+      </button>
+    </footer>
+  </aside>
+
+  <script data-stitch-original-script="5fd6310c03fd88c6===../../images/item_nordmann_tree.jpg|||dc995acfaaa94a22===../../images/item_alpine_spruce.jpg|||00fd63c6d165184b===../../images/item_mercury_finial.jpg|||1ccfdedacd0772f3===../../images/item_brass_star.jpg|||17d8b1827dab1220===../../images/item_cedar_candles.jpg|||ffc8ca58720b052a===../../images/item_yule_horse.jpg">
+    (function () {
+      const PRODUCTS = [
+        {
+          id: 'nordmann-tree',
+          title: 'Nordmann Fir Tabletop Tree',
+          origin: 'Jutland, Denmark · Hammered Brass Pot',
+          category: 'Trees',
+          price: 9990,
+          image: 'images/item_nordmann_tree.jpg',
+          inStock: true,
+          onSale: false
+        },
+        {
+          id: 'alpine-spruce',
+          title: 'Silver-Tipped Alpine Spruce',
+          origin: 'Tyrol, Austria · Glazed Spruce Vessel',
+          category: 'Trees',
+          price: 7990,
+          image: 'images/item_alpine_spruce.jpg',
+          inStock: true,
+          onSale: false
+        },
+        {
+          id: 'mercury-finial',
+          title: 'Fluted Mercury Finial Set',
+          origin: 'Lauscha, Germany · Mouth-Blown Glass',
+          category: 'Ornaments',
+          price: 5290,
+          image: 'images/item_mercury_finial.jpg',
+          inStock: true,
+          onSale: true
+        },
+        {
+          id: 'brass-star',
+          title: 'Pierced Brass Moravian Star',
+          origin: 'Herrnhut, Germany · Spun Brass & Silk',
+          category: 'Ornaments',
+          price: 3490,
+          image: 'images/item_brass_star.jpg',
+          inStock: true,
+          onSale: false
+        },
+        {
+          id: 'cedar-candles',
+          title: 'Bayberry Taper & Chamberstick',
+          origin: 'Vermont, USA · Hand-Dipped Beeswax',
+          category: 'Gifts',
+          price: 4490,
+          image: 'images/item_cedar_candles.jpg',
+          inStock: true,
+          onSale: false
+        },
+        {
+          id: 'yule-horse',
+          title: 'Hand-Carved Yule Horse',
+          origin: 'Dalarna, Sweden · Painted Birchwood',
+          category: 'Gifts',
+          price: 7290,
+          image: 'images/item_yule_horse.jpg',
+          inStock: false,
+          onSale: false
+        },
+        {
+          id: 'darjeeling-chai-set',
+          title: 'Darjeeling Chai & Brass Kettle',
+          origin: 'Darjeeling, India · Spun Brass & Loose Leaf',
+          category: 'Gifts',
+          price: 2490,
+          image: 'images/item_darjeeling_chai.jpg',
+          inStock: true,
+          onSale: false
+        },
+        {
+          id: 'jaipur-quilt-set',
+          title: 'Jaipur Block-Print Stocking & Throw',
+          origin: 'Jaipur, India · Hand-Printed Cotton',
+          category: 'Gifts',
+          price: 3290,
+          image: 'images/item_jaipur_quilt.jpg',
+          inStock: true,
+          onSale: true
+        },
+        {
+          id: 'kashmir-spice-box',
+          title: 'Kashmiri Walnut Spice & Nutcracker Box',
+          origin: 'Srinagar, India · Hand-Carved Walnut',
+          category: 'Gifts',
+          price: 4190,
+          image: 'images/item_kashmir_box.jpg',
+          inStock: true,
+          onSale: false
+        }
+      ];
+
+      const BAG_KEY = 'sc_bag_v1';
+      const NOTE_KEY = 'sc_note_v1';
+      const DEFAULT_BAG = [
+        { id: 'nordmann-tree', qty: 1 },
+        { id: 'mercury-finial', qty: 1 }
+      ];
+
+      function loadBag() {
+        try {
+          const raw = localStorage.getItem(BAG_KEY);
+          if (!raw) return DEFAULT_BAG.slice();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : DEFAULT_BAG.slice();
+        } catch {
+          return DEFAULT_BAG.slice();
+        }
+      }
+
+      function saveBag() {
+        try {
+          localStorage.setItem(BAG_KEY, JSON.stringify(bag));
+          localStorage.setItem(NOTE_KEY, giftNoteInput ? giftNoteInput.value : '');
+        } catch {}
+      }
+
+      let activeCategory = 'All';
+      let activeCollection = 'all';
+      let searchQuery = '';
+      let bag = loadBag();
+      let isReserved = false;
+
+      const cardsEl = document.getElementById('catalog-cards');
+      const emptyCatalogEl = document.getElementById('catalog-empty');
+      const resultsCountEl = document.getElementById('results-count');
+      const searchInput = document.getElementById('search-input');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+
+      const bagDrawer = document.getElementById('bag-drawer');
+      const bagBackdrop = document.getElementById('bag-backdrop');
+      const openBagBtn = document.getElementById('open-bag-btn');
+      const closeBagBtn = document.getElementById('close-bag-btn');
+      const bagTriggerLabel = document.getElementById('bag-trigger-label');
+      const bagDrawerTitle = document.getElementById('bag-drawer-title');
+      const bagItemsList = document.getElementById('bag-items-list');
+      const giftNoteWrap = document.getElementById('gift-note-wrap');
+      const bagEmptyState = document.getElementById('bag-empty-state');
+      const bagReservedState = document.getElementById('bag-reserved-state');
+      const bagFooter = document.getElementById('bag-footer');
+      const bagSubtotal = document.getElementById('bag-subtotal');
+      const reserveOrderBtn = document.getElementById('reserve-order-btn');
+      const emptyBrowseBtn = document.getElementById('empty-browse-btn');
+      const reservedContinueBtn = document.getElementById('reserved-continue-btn');
+      const shippingBarWrap = document.getElementById('shipping-bar-wrap');
+      const giftNoteInput = document.getElementById('gift-note-input');
+      try {
+        const savedNote = localStorage.getItem(NOTE_KEY);
+        if (savedNote && giftNoteInput) giftNoteInput.value = savedNote;
+      } catch {}
+      const shippingStatusText = document.getElementById('shipping-status-text');
+      const shippingAmountText = document.getElementById('shipping-amount-text');
+      const shippingProgressFill = document.getElementById('shipping-progress-fill');
+
+      function formatPrice(val) {
+        return '\u20B9' + Math.round(val).toLocaleString('en-IN');
+      }
+
+      function renderCatalog() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = PRODUCTS.filter(p => {
+          const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+          const matchesCol = activeCollection === 'all'
+            || (activeCollection === 'india' && p.origin.includes('India'))
+            || (activeCollection === 'sale' && p.onSale)
+            || (activeCollection === 'instock' && p.inStock);
+          const matchesQ = !q || p.title.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q);
+          return matchesCat && matchesCol && matchesQ;
+        });
+
+        resultsCountEl.textContent = filtered.length + (filtered.length === 1 ? ' item' : ' items');
+
+        if (filtered.length === 0) {
+          cardsEl.hidden = true;
+          emptyCatalogEl.hidden = false;
+          return;
+        }
+
+        cardsEl.hidden = false;
+        emptyCatalogEl.hidden = true;
+        cardsEl.innerHTML = filtered.map(item => {
+          const badgeHtml = item.onSale
+            ? '<span data-design-text-token="label-sm" class="absolute top-2 left-2 bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm">Sale</span>'
+            : (!item.inStock
+              ? '<span data-design-text-token="label-sm" class="absolute top-2 left-2 bg-light-surface text-light-on-surface border border-light-outline px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm">Out of Stock</span>'
+              : '');
+
+          const actionBtnHtml = item.inStock
+            ? `<button type="button" data-add-id="${item.id}" class="add-to-bag-btn inline-flex items-center justify-center bg-light-primary text-light-on-primary rounded px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-strong"><span data-design-text-token="label-md">Add</span></button>`
+            : `<button type="button" disabled class="inline-flex items-center justify-center bg-light-surface-container text-light-on-surface-muted border border-light-outline rounded px-gutter-md py-gutter-xs font-label text-label-md cursor-not-allowed"><span data-design-text-token="label-md">Sold Out</span></button>`;
+
+          return `
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="flex flex-col justify-between bg-light-surface-paper border border-light-outline ${item.inStock ? 'hover:border-light-outline-strong' : 'bg-light-surface-container-low'} rounded p-gutter-md transition-colors duration-state-change ease-state-change h-full"
+            >
+              <a href="product.html?id=${item.id}" class="block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-strong rounded-sm">
+                <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-light-surface-container mb-gutter-md border border-light-outline">
+                  <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02] ${item.inStock ? '' : 'grayscale opacity-75'}">
+                  ${badgeHtml}
+                </div>
+                <header class="mb-gutter-md">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm ${item.inStock ? 'text-light-brass-ink' : 'text-light-on-surface-muted'} mb-gutter-xs">${item.origin}</p>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change">${item.title}</h3>
+                </header>
+              </a>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg ${item.inStock ? 'text-light-on-surface' : 'text-light-on-surface-muted'} tabular-nums">${formatPrice(item.price)}</span>
+                ${actionBtnHtml}
+              </footer>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.add-to-bag-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            addToBag(btn.getAttribute('data-add-id'));
+          });
+        });
+      }
+
+      function renderBag() {
+        const totalQty = bag.reduce((acc, row) => acc + row.qty, 0);
+        const liveSubtotal = bag.reduce((acc, row) => {
+          const p = PRODUCTS.find(x => x.id === row.id);
+          return acc + (p ? p.price * row.qty : 0);
+        }, 0);
+        bagTriggerLabel.textContent = `Bag (${totalQty})`;
+        bagDrawerTitle.textContent = `Your Bag (${totalQty})`;
+        const dashQty = document.getElementById('dash-bag-qty');
+        const dashTotal = document.getElementById('dash-bag-total');
+        const dashShip = document.getElementById('dash-shipping');
+        if (dashQty) dashQty.textContent = totalQty;
+        if (dashTotal) dashTotal.textContent = formatPrice(liveSubtotal);
+        if (dashShip) dashShip.textContent = liveSubtotal >= 12000 ? 'Unlocked' : formatPrice(12000 - liveSubtotal) + ' away';
+
+        if (isReserved) {
+          bagItemsList.hidden = true;
+          giftNoteWrap.hidden = true;
+          bagEmptyState.hidden = true;
+          bagReservedState.hidden = false;
+          bagFooter.hidden = true;
+          shippingBarWrap.hidden = true;
+          return;
+        }
+
+        bagReservedState.hidden = true;
+
+        if (bag.length === 0) {
+          bagItemsList.hidden = true;
+          giftNoteWrap.hidden = true;
+          bagEmptyState.hidden = false;
+          bagFooter.hidden = true;
+          shippingBarWrap.hidden = false;
+          shippingStatusText.textContent = 'Add \u20B912,000 for complimentary crate shipping';
+          shippingAmountText.textContent = '0%';
+          shippingProgressFill.style.width = '0%';
+          return;
+        }
+
+        bagItemsList.hidden = false;
+        giftNoteWrap.hidden = false;
+        bagEmptyState.hidden = true;
+        bagFooter.hidden = false;
+        shippingBarWrap.hidden = false;
+
+        let subtotal = 0;
+        bagItemsList.innerHTML = bag.map(row => {
+          const product = PRODUCTS.find(p => p.id === row.id);
+          if (!product) return '';
+          const lineTotal = product.price * row.qty;
+          subtotal += lineTotal;
+          return `
+            <div class="py-gutter-md flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${product.title}</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">${formatPrice(product.price)} each</p>
+                <button type="button" data-remove-id="${product.id}" class="remove-item-btn self-start font-label text-label-sm text-light-primary hover:underline mt-gutter-xs">
+                  <span data-design-text-token="label-sm">Remove</span>
+                </button>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-sm shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">${formatPrice(lineTotal)}</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-dec-id="${product.id}" class="dec-item-btn w-7 h-7 border border-light-outline hover:border-light-outline-strong rounded font-label text-label-md text-light-on-surface" aria-label="Decrease quantity">-</button>
+                  <span data-design-text-token="label-md" class="w-6 text-center font-label text-label-md tabular-nums">${row.qty}</span>
+                  <button type="button" data-inc-id="${product.id}" class="inc-item-btn w-7 h-7 border border-light-outline hover:border-light-outline-strong rounded font-label text-label-md text-light-on-surface" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        bagSubtotal.textContent = formatPrice(subtotal);
+
+        const threshold = 12000;
+        const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+        shippingProgressFill.style.width = pct + '%';
+        shippingAmountText.textContent = pct + '%';
+        if (subtotal >= threshold) {
+          shippingStatusText.textContent = 'Complimentary crate shipping unlocked (\u20B912,000+)';
+        } else {
+          shippingStatusText.textContent = `Add ${formatPrice(threshold - subtotal)} for complimentary crate shipping`;
+        }
+
+        document.querySelectorAll('.inc-item-btn').forEach(btn => {
+          btn.addEventListener('click', () => updateQty(btn.getAttribute('data-inc-id'), 1));
+        });
+        document.querySelectorAll('.dec-item-btn').forEach(btn => {
+          btn.addEventListener('click', () => updateQty(btn.getAttribute('data-dec-id'), -1));
+        });
+        document.querySelectorAll('.remove-item-btn').forEach(btn => {
+          btn.addEventListener('click', () => removeItem(btn.getAttribute('data-remove-id')));
+        });
+      }
+
+      function addToBag(id) {
+        isReserved = false;
+        const existing = bag.find(r => r.id === id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          bag.push({ id, qty: 1 });
+        }
+        saveBag();
+        renderBag();
+        openDrawer();
+      }
+
+      function updateQty(id, delta) {
+        const existing = bag.find(r => r.id === id);
+        if (!existing) return;
+        existing.qty += delta;
+        if (existing.qty <= 0) {
+          bag = bag.filter(r => r.id !== id);
+        }
+        saveBag();
+        renderBag();
+      }
+
+      function removeItem(id) {
+        bag = bag.filter(r => r.id !== id);
+        saveBag();
+        renderBag();
+      }
+
+      function openDrawer() {
+        bagBackdrop.hidden = false;
+        bagDrawer.hidden = false;
+      }
+
+      function closeDrawer() {
+        bagBackdrop.hidden = true;
+        bagDrawer.hidden = true;
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-filter');
+          filterBtns.forEach(b => {
+            const isSelected = b.getAttribute('data-filter') === activeCategory;
+            b.className = isSelected
+              ? 'filter-btn px-gutter-md py-1.5 rounded font-label text-label-md transition-colors duration-state-change bg-light-secondary text-light-on-secondary'
+              : 'filter-btn px-gutter-md py-1.5 rounded font-label text-label-md transition-colors duration-state-change text-light-on-primary hover:bg-light-on-primary/15';
+          });
+          renderCatalog();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      clearFiltersBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        activeCategory = 'All';
+        activeCollection = 'all';
+        updateCollectionBtns();
+        filterBtns.forEach(b => {
+          const isSelected = b.getAttribute('data-filter') === 'All';
+          b.className = isSelected
+            ? 'filter-btn px-gutter-md py-1.5 rounded font-label text-label-md transition-colors duration-state-change bg-light-secondary text-light-on-secondary'
+            : 'filter-btn px-gutter-md py-1.5 rounded font-label text-label-md transition-colors duration-state-change text-light-on-primary hover:bg-light-on-primary/15';
+        });
+        renderCatalog();
+      });
+
+      const leftSidebar = document.getElementById('left-sidebar');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+      function openSidebar() {
+        if (!leftSidebar) return;
+        leftSidebar.classList.remove('hidden');
+        leftSidebar.classList.add('flex');
+        if (sidebarBackdrop) sidebarBackdrop.hidden = false;
+      }
+      function closeSidebar() {
+        if (!leftSidebar) return;
+        leftSidebar.classList.add('hidden');
+        leftSidebar.classList.remove('flex');
+        if (sidebarBackdrop) sidebarBackdrop.hidden = true;
+      }
+      if (openSidebarBtn) openSidebarBtn.addEventListener('click', openSidebar);
+      if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
+      if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebar);
+      document.querySelectorAll('.sidebar-nav-link').forEach(a => a.addEventListener('click', closeSidebar));
+
+      const collectionBtns = document.querySelectorAll('.collection-btn');
+      function updateCollectionBtns() {
+        collectionBtns.forEach(btn => {
+          const active = btn.getAttribute('data-collection') === activeCollection;
+          btn.className = active
+            ? 'collection-btn flex items-center justify-between px-gutter-sm py-1.5 rounded font-body text-body-md bg-light-secondary text-light-on-secondary text-left transition-colors'
+            : 'collection-btn flex items-center justify-between px-gutter-sm py-1.5 rounded font-body text-body-md text-light-on-surface hover:bg-light-surface-container text-left transition-colors';
+        });
+      }
+      collectionBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCollection = btn.getAttribute('data-collection');
+          updateCollectionBtns();
+          renderCatalog();
+          closeSidebar();
+          document.getElementById('catalogue-grid')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      openBagBtn.addEventListener('click', openDrawer);
+      closeBagBtn.addEventListener('click', closeDrawer);
+      bagBackdrop.addEventListener('click', closeDrawer);
+      emptyBrowseBtn.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!bagDrawer.hidden) closeDrawer();
+          closeSidebar();
+        }
+      });
+      if (giftNoteInput) {
+        giftNoteInput.addEventListener('input', saveBag);
+      }
+
+      reserveOrderBtn.addEventListener('click', () => {
+        saveBag();
+        window.location.href = 'checkout.html';
+      });
+
+      reservedContinueBtn.addEventListener('click', () => {
+        isReserved = false;
+        closeDrawer();
+        renderBag();
+      });
+
+      renderCatalog();
+      renderBag();
+    })();
+  </script>
+
+
+  <canvas id="snowfall" aria-hidden="true" class="fixed inset-0 z-40 pointer-events-none"></canvas>
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('snowfall');
+      const ctx = canvas.getContext('2d');
+      let w, h, flakes;
+      const mouse = { x: -999, y: -999, vx: 0, vy: 0 };
+      const RADIUS = 160;
+      function makeFlake(x, y, vx, vy) {
+        const baseVy = 0.55 + Math.random() * 1.05;
+        return {
+          x: x ?? Math.random() * w,
+          y: y ?? Math.random() * h,
+          r: 1.4 + Math.random() * 2.6,
+          baseVy,
+          vx: vx ?? (Math.random() - 0.5) * 0.4,
+          vy: vy ?? baseVy,
+          a: 0.5 + Math.random() * 0.45
+        };
+      }
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        flakes = Array.from({ length: Math.min(85, Math.floor(w / 14)) }, () => makeFlake());
+      }
+      window.addEventListener('mousemove', (e) => {
+        if (mouse.x > -500) {
+          mouse.vx = Math.max(-18, Math.min(18, (e.clientX - mouse.x) * 0.45));
+          mouse.vy = Math.max(-18, Math.min(18, (e.clientY - mouse.y) * 0.45));
+        }
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+      window.addEventListener('click', (e) => {
+        for (let i = 0; i < 10; i++) {
+          const ang = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+          const spd = 2 + Math.random() * 3.5;
+          flakes.push(makeFlake(e.clientX, e.clientY, Math.cos(ang) * spd, Math.sin(ang) * spd - 1.5));
+        }
+        if (flakes.length > 150) flakes.splice(0, flakes.length - 150);
+      });
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        if (mouse.x > -500) {
+          const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, RADIUS);
+          g.addColorStop(0, 'rgba(255, 252, 245, 0.08)');
+          g.addColorStop(1, 'rgba(255, 252, 245, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(mouse.x, mouse.y, RADIUS, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (const f of flakes) {
+          const dx = f.x - mouse.x;
+          const dy = f.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < RADIUS && dist > 0) {
+            const force = (RADIUS - dist) / RADIUS;
+            f.vx += (dx / dist) * force * 0.9 + mouse.vx * force * 0.14;
+            f.vy += (dy / dist) * force * 0.9 - force * 0.45 + mouse.vy * force * 0.14;
+          }
+          f.vx *= 0.96;
+          f.vy += (f.baseVy - f.vy) * 0.025;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+          f.y += f.vy;
+          if (f.y > h + 6) { f.y = -4; f.x = Math.random() * w; f.vy = f.baseVy; }
+          if (f.y < -20) { f.y = -4; f.vy = 0.2; }
+          if (f.x > w) f.x = 0; else if (f.x < 0) f.x = w;
+          ctx.fillStyle = `rgba(255, 252, 245, ${f.a})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        mouse.vx *= 0.85;
+        mouse.vy *= 0.85;
+        requestAnimationFrame(tick);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      tick();
+    })();
+  </script>
+</body></html>

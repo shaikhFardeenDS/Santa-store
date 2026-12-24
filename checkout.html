@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Postal Dispatch &amp; Checkout — Santa Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6126c2061c17c064===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#A81822',
+        'light-on-primary': '#FFFBF9',
+        'light-primary-container': '#FCE8E6',
+        'light-on-primary-container': '#6D0C13',
+        'light-secondary': '#1B4D38',
+        'light-on-secondary': '#FFFBF9',
+        'light-secondary-container': '#E4EFE9',
+        'light-on-secondary-container': '#133A2A',
+        'light-tertiary': '#B88A36',
+        'light-on-tertiary': '#2B2B2B',
+        'light-brass-ink': '#7A5612',
+        'light-surface': '#FAF0EC',
+        'light-surface-container-low': '#F5E6E1',
+        'light-surface-container': '#EDD8D2',
+        'light-surface-container-high': '#E3C7BF',
+        'light-surface-paper': '#FFFBF9',
+        'light-on-surface': '#2A1214',
+        'light-on-surface-muted': '#6B3D40',
+        'light-outline': '#D9BEB7',
+        'light-outline-strong': '#A81822',
+        'light-error': '#A81822',
+        'light-on-error': '#FFFBF9',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'Georgia', 'serif'],
+        'headline': ['"Playfair Display"', 'Georgia', 'serif'],
+        'title': ['"EB Garamond"', 'Georgia', 'serif'],
+        'body': ['"EB Garamond"', 'Georgia', 'serif'],
+        'label': ['"EB Garamond"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter { animation: pageEnter 500ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Contextual Task-Flow Header -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary border-b border-light-on-primary-container">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl min-h-16 py-2 md:py-0 flex flex-wrap items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <a href="index.html" class="inline-flex items-center gap-gutter-xs text-light-on-primary hover:text-light-on-primary/80 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Return to Catalogue</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <circle cx="16" cy="17" r="10" fill="#F6F0E4"/>
+            <path d="M6 14C6 8.5 10.5 4 16 4C21.5 4 26 8.5 26 14H6Z" fill="#B91C1C"/>
+            <rect x="5" y="12.5" width="22" height="3.2" rx="1.6" fill="#F6F0E4"/>
+            <circle cx="24" cy="6" r="2.4" fill="#F6F0E4"/>
+            <path d="M7.5 18.5C7.5 24 11.3 28 16 28C20.7 28 24.5 24 24.5 18.5C22.2 20 19.3 20.8 16 20.8C12.7 20.8 9.8 20 7.5 18.5Z" fill="#F6F0E4"/>
+            <circle cx="13" cy="16.5" r="1.1" fill="#2B231D"/>
+            <circle cx="19" cy="16.5" r="1.1" fill="#2B231D"/>
+            <circle cx="16" cy="18.2" r="1.5" fill="#7C2324"/>
+          </svg>
+          <span class="flex items-baseline gap-gutter-sm">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary tracking-tight">PS 01</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary uppercase tracking-wider">Postal Dispatch Ledger</span>
+          </span>
+        </div>
+
+        <div class="bg-light-secondary text-light-on-secondary px-gutter-md py-1 rounded-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary uppercase tracking-wider tabular-nums">Parcel No. PS-01-482</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-enter flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section">
+
+      <!-- Checkout Form View -->
+      <div id="checkout-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Vintage Postal Shipping & Payment Form -->
+        <section aria-labelledby="postal-form-heading" class="lg:col-span-7 bg-light-surface-paper border border-light-outline border-t-4 border-t-light-primary rounded p-gutter-md md:p-gutter-lg">
+          <form id="checkout-form" class="border border-dashed border-light-primary/40 rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xl">
+
+            <!-- Postal Header with Cancellation Stamp -->
+            <div class="flex items-start justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase tracking-wider">North Pole Post · Customs Form 04</span>
+                <h1 id="postal-form-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Shipping &amp; Dispatch Waybill</h1>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Enter consignee destination for insured winter crate delivery.</p>
+              </div>
+
+              <!-- Vintage Circular Postmark SVG -->
+              <div class="shrink-0 text-light-primary opacity-90" aria-hidden="true">
+                <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="42" cy="42" r="39" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"></circle>
+                  <circle cx="42" cy="42" r="30" stroke="currentColor" stroke-width="1"></circle>
+                  <line x1="12" y1="42" x2="72" y2="42" stroke="currentColor" stroke-width="1"></line>
+                  <text x="42" y="34" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="6.5" font-weight="600" letter-spacing="0.9">NORTH POLE POST</text>
+                  <text x="42" y="51" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="600" letter-spacing="0.8">24 DEC 2026</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Section I: Consignee -->
+            <fieldset class="flex flex-col gap-gutter-md">
+              <legend data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase tracking-wider mb-gutter-xs">I. Consignee Details</legend>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Recipient Full Name</span>
+                  <input id="input-name" required type="text" value="Clara Lindqvist" class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dispatch Email</span>
+                  <input id="input-email" required type="email" value="clara@nordicatelier.se" class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Telephone</span>
+                  <input id="input-phone" required type="tel" value="+46 8 555 0142" class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Section II: Postal Destination -->
+            <fieldset class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline">
+              <legend data-design-text-token="label-sm" class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider mb-gutter-xs">II. Postal Destination</legend>
+              <div class="grid grid-cols-12 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs col-span-12">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Street Address &amp; Suite</span>
+                  <input id="input-address" required type="text" value="14 Strandvägen, Apt 3B" class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-gutter-xs col-span-12 sm:col-span-5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">City / Parish</span>
+                  <input id="input-city" required type="text" value="Stockholm" class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-gutter-xs col-span-6 sm:col-span-3">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Postal Code</span>
+                  <input id="input-postal" required type="text" value="114 56" class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-gutter-xs col-span-6 sm:col-span-4">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Country</span>
+                  <input id="input-country" required type="text" value="Sweden" class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-gutter-xs col-span-12">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Courier Instructions (optional)</span>
+                  <input type="text" placeholder="Leave parcel with building porter or ring brass bell..." class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Section III: Dispatch Class -->
+            <fieldset class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline">
+              <legend data-design-text-token="label-sm" class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider mb-gutter-xs">III. Postage &amp; Dispatch Class</legend>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="dispatch-option flex items-start gap-gutter-sm p-gutter-md rounded border border-light-outline-strong bg-light-surface cursor-pointer">
+                  <input type="radio" name="dispatch-tier" value="0" checked class="mt-0.5 text-light-primary focus:ring-light-outline-strong">
+                  <div class="flex flex-col gap-gutter-xs flex-1">
+                    <div class="flex items-center justify-between">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Standard Winter Crate</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary tabular-nums">Complimentary</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Insured overland mail · 4–6 business days</span>
+                  </div>
+                </label>
+
+                <label class="dispatch-option flex items-start gap-gutter-sm p-gutter-md rounded border border-light-outline bg-light-surface cursor-pointer hover:border-light-outline-strong transition-colors duration-state-change">
+                  <input type="radio" name="dispatch-tier" value="1990" class="mt-0.5 text-light-primary focus:ring-light-outline-strong">
+                  <div class="flex flex-col gap-gutter-xs flex-1">
+                    <div class="flex items-baseline justify-between">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Express Sleigh Post</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">&#8377;1,990</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Priority air pouch · 2 business days</span>
+                  </div>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Section IV: Settlement -->
+            <fieldset class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline">
+              <legend data-design-text-token="label-sm" class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider mb-gutter-xs">IV. Settlement Details</legend>
+              <div class="grid grid-cols-12 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs col-span-12 sm:col-span-6">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Card Number</span>
+                  <input required type="text" value="4532 •••• •••• 8910" class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-gutter-xs col-span-6 sm:col-span-3">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Expiry</span>
+                  <input required type="text" value="12 / 28" class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-gutter-xs col-span-6 sm:col-span-3">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Security Code</span>
+                  <input required type="text" value="418" class="w-full rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-outline-strong focus:outline-none focus:ring-0">
+                </label>
+              </div>
+            </fieldset>
+
+          </form>
+        </section>
+
+        <!-- Right Column: Parcel Manifest & Total -->
+        <aside aria-labelledby="manifest-heading" class="lg:col-span-5 bg-light-surface-paper border border-light-outline border-t-4 border-t-light-secondary rounded p-gutter-lg flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+          <div class="flex items-center justify-between border-b border-light-outline pb-gutter-md">
+            <h2 id="manifest-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Parcel Manifest</h2>
+            <span id="manifest-count" data-design-text-token="label-sm" class="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-0.5 rounded-sm uppercase tracking-wider tabular-nums">2 Items</span>
+          </div>
+
+          <div id="manifest-items" class="flex flex-col divide-y divide-light-outline">
+          </div>
+
+          <!-- Enclosure Note -->
+          <div id="enclosure-wrap" class="bg-light-secondary-container/60 border border-light-secondary/25 rounded-sm p-gutter-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase tracking-wider mb-gutter-xs">Cotton Card Enclosure</p>
+            <p id="enclosure-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface italic">&#34;Warmest wishes for the winter solstice.&#34;</p>
+          </div>
+
+          <!-- Ledger Totals -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline">
+            <div class="flex items-baseline justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Merchandise Subtotal</span>
+              <span id="subtotal-display" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">&#8377;15,280</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Winter Crate Postage</span>
+              <span id="postage-cost-display" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary tabular-nums">&#8377;0</span>
+            </div>
+            <div class="flex items-baseline justify-between pt-gutter-sm border-t border-light-outline">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Total Due</span>
+              <span id="total-due-display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">&#8377;15,280</span>
+            </div>
+          </div>
+
+          <button id="authorize-dispatch-btn" form="checkout-form" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary rounded px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-strong">
+            <span data-design-text-token="label-lg">Authorize Postal Dispatch</span>
+          </button>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-center">Wax-sealed &amp; insured from our northern depot.</p>
+        </aside>
+
+      </div>
+
+      <!-- Dispatch Confirmation View -->
+      <section id="dispatch-confirmed" hidden class="max-w-xl mx-auto bg-light-surface-paper border border-light-outline rounded p-gutter-xl text-center">
+        <div class="border border-dashed border-light-outline rounded-sm p-gutter-xl flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-lg text-light-primary" aria-hidden="true">mark_email_read</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider">Stamped · Parcel No. PS-01-482</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Postal Dispatch Authorized</h2>
+          <p id="confirmed-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted max-w-prose">Your winter crate for Clara Lindqvist in Stockholm has been logged into Dispatch No. 01. A stamped customs receipt has been sent to clara@nordicatelier.se.</p>
+          <a href="index.html" class="mt-gutter-sm inline-flex items-center justify-center border border-light-outline-strong bg-light-surface text-light-on-surface rounded px-gutter-lg py-gutter-sm font-label text-label-md hover:bg-light-secondary hover:text-light-on-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Return to Catalogue</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="border-t border-light-outline bg-light-surface-container-low mt-auto">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row gap-gutter-sm items-center justify-between text-center sm:text-left">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Santa Store · Northern Postal Service · Issue PS 01</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider">Insured Winter Crate Delivery</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const CATALOG = {
+        'nordmann-tree': { title: 'Nordmann Fir Tabletop Tree', origin: 'Jutland, Denmark', price: 9990, image: 'images/item_nordmann_tree.jpg' },
+        'alpine-spruce': { title: 'Silver-Tipped Alpine Spruce', origin: 'Tyrol, Austria', price: 7990, image: 'images/item_alpine_spruce.jpg' },
+        'mercury-finial': { title: 'Fluted Mercury Finial Set', origin: 'Lauscha, Germany', price: 5290, image: 'images/item_mercury_finial.jpg' },
+        'brass-star': { title: 'Pierced Brass Moravian Star', origin: 'Herrnhut, Germany', price: 3490, image: 'images/item_brass_star.jpg' },
+        'cedar-candles': { title: 'Bayberry Taper & Chamberstick', origin: 'Vermont, USA', price: 4490, image: 'images/item_cedar_candles.jpg' },
+        'yule-horse': { title: 'Hand-Carved Yule Horse', origin: 'Dalarna, Sweden', price: 7290, image: 'images/item_yule_horse.jpg' },
+        'darjeeling-chai-set': { title: 'Darjeeling Chai & Brass Kettle', origin: 'Darjeeling, India', price: 2490, image: 'images/item_darjeeling_chai.jpg' },
+        'jaipur-quilt-set': { title: 'Jaipur Block-Print Stocking & Throw', origin: 'Jaipur, India', price: 3290, image: 'images/item_jaipur_quilt.jpg' },
+        'kashmir-spice-box': { title: 'Kashmiri Walnut Spice & Nutcracker Box', origin: 'Srinagar, India', price: 4190, image: 'images/item_kashmir_box.jpg' }
+      };
+      function formatPrice(val) {
+        return '\u20B9' + Math.round(val).toLocaleString('en-IN');
+      }
+      const BAG_KEY = 'sc_bag_v1';
+      const NOTE_KEY = 'sc_note_v1';
+
+      let bag = [{ id: 'nordmann-tree', qty: 1 }, { id: 'mercury-finial', qty: 1 }];
+      try {
+        const raw = localStorage.getItem(BAG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) bag = parsed;
+        }
+        const note = localStorage.getItem(NOTE_KEY);
+        const enclosureWrap = document.getElementById('enclosure-wrap');
+        const enclosureText = document.getElementById('enclosure-text');
+        if (note && note.trim()) {
+          enclosureText.textContent = `"${note.trim()}"`;
+        } else if (raw !== null) {
+          enclosureWrap.hidden = true;
+        }
+      } catch {}
+
+      let subtotal = 0;
+      let totalQty = 0;
+      const manifestEl = document.getElementById('manifest-items');
+      manifestEl.innerHTML = bag.map(row => {
+        const item = CATALOG[row.id];
+        if (!item) return '';
+        const line = item.price * row.qty;
+        subtotal += line;
+        totalQty += row.qty;
+        return `
+          <div class="py-gutter-sm flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="${item.image}" alt="${item.title}" class="w-16 h-12 object-cover rounded-sm border border-light-outline shrink-0">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${item.title}</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">Qty ${row.qty} · ${item.origin}</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0">${formatPrice(line)}</span>
+          </div>
+        `;
+      }).join('') || '<p class="py-gutter-md font-body text-body-md text-light-on-surface-muted">Your bag is empty.</p>';
+
+      document.getElementById('manifest-count').textContent = `${totalQty} ${totalQty === 1 ? 'Item' : 'Items'}`;
+      document.getElementById('subtotal-display').textContent = formatPrice(subtotal);
+
+      const tierRadios = document.querySelectorAll('input[name="dispatch-tier"]');
+      const postageDisplay = document.getElementById('postage-cost-display');
+      const totalDisplay = document.getElementById('total-due-display');
+      const form = document.getElementById('checkout-form');
+      const workspace = document.getElementById('checkout-workspace');
+      const confirmed = document.getElementById('dispatch-confirmed');
+
+      function updateTotals() {
+        const selected = document.querySelector('input[name="dispatch-tier"]:checked');
+        const shipping = parseFloat((selected && selected.value) || '0');
+        postageDisplay.textContent = formatPrice(shipping);
+        totalDisplay.textContent = formatPrice(subtotal + shipping);
+      }
+
+      tierRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          updateTotals();
+          document.querySelectorAll('.dispatch-option').forEach(label => {
+            const input = label.querySelector('input');
+            label.classList.toggle('border-light-outline-strong', input.checked);
+            label.classList.toggle('border-light-outline', !input.checked);
+          });
+        });
+      });
+
+      updateTotals();
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('input-name').value.trim();
+        const city = document.getElementById('input-city').value.trim();
+        const email = document.getElementById('input-email').value.trim();
+        document.getElementById('confirmed-summary').textContent =
+          `Your winter crate for ${name} in ${city} has been logged into Dispatch No. 01. A stamped customs receipt has been sent to ${email}.`;
+        try {
+          localStorage.setItem(BAG_KEY, '[]');
+          localStorage.removeItem(NOTE_KEY);
+        } catch {}
+        workspace.hidden = true;
+        confirmed.hidden = false;
+      });
+    })();
+  </script>
+
+
+  <canvas id="snowfall" aria-hidden="true" class="fixed inset-0 z-40 pointer-events-none"></canvas>
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('snowfall');
+      const ctx = canvas.getContext('2d');
+      let w, h, flakes;
+      const mouse = { x: -999, y: -999, vx: 0, vy: 0 };
+      const RADIUS = 160;
+      function makeFlake(x, y, vx, vy) {
+        const baseVy = 0.55 + Math.random() * 1.05;
+        return {
+          x: x ?? Math.random() * w,
+          y: y ?? Math.random() * h,
+          r: 1.4 + Math.random() * 2.6,
+          baseVy,
+          vx: vx ?? (Math.random() - 0.5) * 0.4,
+          vy: vy ?? baseVy,
+          a: 0.5 + Math.random() * 0.45
+        };
+      }
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        flakes = Array.from({ length: Math.min(85, Math.floor(w / 14)) }, () => makeFlake());
+      }
+      window.addEventListener('mousemove', (e) => {
+        if (mouse.x > -500) {
+          mouse.vx = Math.max(-18, Math.min(18, (e.clientX - mouse.x) * 0.45));
+          mouse.vy = Math.max(-18, Math.min(18, (e.clientY - mouse.y) * 0.45));
+        }
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+      window.addEventListener('click', (e) => {
+        for (let i = 0; i < 10; i++) {
+          const ang = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+          const spd = 2 + Math.random() * 3.5;
+          flakes.push(makeFlake(e.clientX, e.clientY, Math.cos(ang) * spd, Math.sin(ang) * spd - 1.5));
+        }
+        if (flakes.length > 150) flakes.splice(0, flakes.length - 150);
+      });
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        if (mouse.x > -500) {
+          const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, RADIUS);
+          g.addColorStop(0, 'rgba(255, 252, 245, 0.08)');
+          g.addColorStop(1, 'rgba(255, 252, 245, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(mouse.x, mouse.y, RADIUS, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (const f of flakes) {
+          const dx = f.x - mouse.x;
+          const dy = f.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < RADIUS && dist > 0) {
+            const force = (RADIUS - dist) / RADIUS;
+            f.vx += (dx / dist) * force * 0.9 + mouse.vx * force * 0.14;
+            f.vy += (dy / dist) * force * 0.9 - force * 0.45 + mouse.vy * force * 0.14;
+          }
+          f.vx *= 0.96;
+          f.vy += (f.baseVy - f.vy) * 0.025;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+          f.y += f.vy;
+          if (f.y > h + 6) { f.y = -4; f.x = Math.random() * w; f.vy = f.baseVy; }
+          if (f.y < -20) { f.y = -4; f.vy = 0.2; }
+          if (f.x > w) f.x = 0; else if (f.x < 0) f.x = w;
+          ctx.fillStyle = `rgba(255, 252, 245, ${f.a})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        mouse.vx *= 0.85;
+        mouse.vy *= 0.85;
+        requestAnimationFrame(tick);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      tick();
+    })();
+  </script>
+</body></html>

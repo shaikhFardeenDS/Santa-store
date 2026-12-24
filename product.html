@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail — Santa Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#7C2324',
+        'light-on-primary': '#F6F0E4',
+        'light-primary-container': '#F5E1DF',
+        'light-on-primary-container': '#541314',
+        'light-secondary': '#2B3E35',
+        'light-on-secondary': '#F6F0E4',
+        'light-secondary-container': '#DFD4BC',
+        'light-on-secondary-container': '#2B231D',
+        'light-tertiary': '#8C6B32',
+        'light-brass-ink': '#6E5019',
+        'light-surface': '#EFE7D6',
+        'light-surface-container-low': '#E7DEC9',
+        'light-surface-container': '#DFD4BC',
+        'light-surface-paper': '#F6F0E4',
+        'light-on-surface': '#2B231D',
+        'light-on-surface-muted': '#5C4F43',
+        'light-outline': '#C4B69C',
+        'light-outline-strong': '#2B231D',
+      },
+      spacing: {
+        'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px',
+        'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'Georgia', 'serif'],
+        'headline': ['"Playfair Display"', 'Georgia', 'serif'],
+        'title': ['"EB Garamond"', 'Georgia', 'serif'],
+        'body': ['"EB Garamond"', 'Georgia', 'serif'],
+        'label': ['"EB Garamond"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; vertical-align:middle; }
+    [hidden] { display: none !important; }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter { animation: pageEnter 500ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary border-b border-light-on-primary-container">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl min-h-16 py-2 md:py-0 flex flex-wrap items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <a href="index.html" class="inline-flex items-center gap-gutter-xs text-light-on-primary hover:text-light-on-primary/80 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-md">Return to Catalogue</span>
+        </a>
+
+        <a href="index.html" class="flex items-center gap-gutter-sm">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <circle cx="16" cy="17" r="10" fill="#F6F0E4"/>
+            <path d="M6 14C6 8.5 10.5 4 16 4C21.5 4 26 8.5 26 14H6Z" fill="#B91C1C"/>
+            <rect x="5" y="12.5" width="22" height="3.2" rx="1.6" fill="#F6F0E4"/>
+            <circle cx="24" cy="6" r="2.4" fill="#F6F0E4"/>
+            <path d="M7.5 18.5C7.5 24 11.3 28 16 28C20.7 28 24.5 24 24.5 18.5C22.2 20 19.3 20.8 16 20.8C12.7 20.8 9.8 20 7.5 18.5Z" fill="#F6F0E4"/>
+            <circle cx="13" cy="16.5" r="1.1" fill="#2B231D"/>
+            <circle cx="19" cy="16.5" r="1.1" fill="#2B231D"/>
+            <circle cx="16" cy="18.2" r="1.5" fill="#7C2324"/>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-on-primary tracking-tight">Santa Store</span>
+        </a>
+
+        <a href="checkout.html" id="bag-link" class="inline-flex items-center justify-center border border-light-surface-paper bg-light-surface-paper text-light-primary rounded px-gutter-md py-1.5 font-label text-label-md hover:bg-light-secondary hover:text-light-on-secondary hover:border-light-secondary tabular-nums">
+          Bag (2)
+        </a>
+      </div>
+    </header>
+
+    <main class="page-enter flex-1 max-w-[960px] w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Top: Product Image Showcase (Flipkart-style) -->
+      <section class="bg-light-surface-paper border border-light-outline border-t-4 border-t-light-primary rounded p-gutter-md md:p-gutter-lg flex flex-col items-center gap-gutter-md">
+        <div class="relative w-full max-w-xl aspect-[4/3] overflow-hidden rounded-sm border border-light-outline bg-light-surface">
+          <img id="pd-image" src="" alt="" class="w-full h-full object-cover">
+          <span id="pd-badge" hidden class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm"></span>
+        </div>
+        <div class="w-full max-w-xl flex items-center justify-between text-light-on-surface-muted">
+          <span id="pd-caption" class="font-body text-body-sm"></span>
+          <span id="pd-category" class="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-0.5 rounded-sm uppercase tracking-wider"></span>
+        </div>
+      </section>
+
+      <!-- Below: Product Info, Actions & Specifications -->
+      <section class="bg-light-surface-paper border border-light-outline rounded p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline pb-gutter-md">
+          <span id="pd-origin" class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider"></span>
+          <h1 id="pd-title" class="font-display text-headline-lg md:text-display-lg text-light-on-surface text-balance"></h1>
+          <div class="flex flex-wrap items-baseline gap-gutter-md mt-gutter-xs">
+            <p id="pd-price" class="font-headline text-headline-lg text-light-primary tabular-nums"></p>
+            <span class="font-body text-body-sm text-light-secondary">Inclusive of all taxes · Free Crate Shipping over &#8377;12,000</span>
+          </div>
+        </div>
+
+        <div id="pd-controls" class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center border border-light-outline rounded bg-light-surface">
+            <button id="qty-dec" type="button" aria-label="Decrease quantity" class="w-10 h-10 font-label text-label-lg hover:bg-light-surface-container">-</button>
+            <span id="qty-val" class="w-10 text-center font-label text-label-lg tabular-nums">1</span>
+            <button id="qty-inc" type="button" aria-label="Increase quantity" class="w-10 h-10 font-label text-label-lg hover:bg-light-surface-container">+</button>
+          </div>
+          <button id="pd-add-btn" type="button" class="flex-1 min-w-[160px] inline-flex items-center justify-center bg-light-secondary text-light-on-secondary rounded px-gutter-lg py-gutter-sm font-label text-label-lg hover:opacity-90 transition-opacity">
+            Add to Bag
+          </button>
+          <button id="pd-buy-btn" type="button" class="flex-1 min-w-[160px] inline-flex items-center justify-center bg-light-primary text-light-on-primary rounded px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-on-primary-container transition-colors">
+            Buy Now
+          </button>
+        </div>
+
+        <div id="pd-added-note" hidden class="bg-light-secondary-container/60 border border-light-secondary/30 rounded-sm p-gutter-md flex items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-md text-light-on-surface">Added to your winter bag.</span>
+          <a href="checkout.html" class="font-label text-label-md text-light-primary hover:underline">Proceed to Checkout &rarr;</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline">
+          <h2 class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider">Product Description</h2>
+          <p id="pd-desc" class="font-body text-body-lg text-light-on-surface-muted text-pretty"></p>
+        </div>
+
+        <div class="border-t border-light-outline pt-gutter-md">
+          <h2 class="font-label text-label-sm text-light-brass-ink uppercase tracking-wider mb-gutter-sm">Specifications</h2>
+          <dl class="divide-y divide-light-outline border border-light-outline rounded-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm p-gutter-md bg-light-surface">
+              <dt class="font-label text-label-md text-light-on-surface-muted">Materials &amp; Craft</dt>
+              <dd id="pd-materials" class="sm:col-span-2 font-body text-body-md text-light-on-surface"></dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm p-gutter-md">
+              <dt class="font-label text-label-md text-light-on-surface-muted">Dimensions &amp; Dispatch</dt>
+              <dd id="pd-dispatch" class="sm:col-span-2 font-body text-body-md text-light-on-surface"></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t-2 border-t-light-primary bg-light-secondary text-light-on-secondary mt-auto">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row gap-gutter-sm items-center justify-between text-center sm:text-left">
+        <span class="font-body text-body-sm text-light-on-secondary">Santa Store · Issue PS 01 · Printed on 100% Cotton Newsprint</span>
+        <span class="font-label text-label-sm text-light-on-secondary uppercase tracking-wider">Complimentary Crate Shipping Over &#8377;12,000</span>
+      </div>
+    </footer>
+  </div>
+
+  <canvas id="snowfall" aria-hidden="true" class="fixed inset-0 z-40 pointer-events-none"></canvas>
+
+  <script>
+    (function () {
+      const PRODUCTS = {
+        'nordmann-tree': {
+          title: 'Nordmann Fir Tabletop Tree', origin: 'Jutland, Denmark · Hammered Brass Pot', category: 'Trees', price: 9990,
+          image: 'images/item_nordmann_tree.jpg', inStock: true, onSale: false,
+          desc: 'Freshly cut Danish Nordmann fir prized for soft, deep-green needles that stay supple indoors all season, seated in a heavy hand-hammered brass planter.',
+          materials: 'Live Abies nordmanniana, solid spun brass vessel', dispatch: '55 cm tall · Insured crate in 3–5 days'
+        },
+        'alpine-spruce': {
+          title: 'Silver-Tipped Alpine Spruce', origin: 'Tyrol, Austria · Glazed Spruce Vessel', category: 'Trees', price: 7990,
+          image: 'images/item_alpine_spruce.jpg', inStock: true, onSale: false,
+          desc: 'Compact mountain spruce with frosted silver-blue tips, potted in an archival stoneware crocks glazed in deep forest green.',
+          materials: 'Picea pungens, kiln-fired Tyrolean stoneware', dispatch: '48 cm tall · Insured crate in 3–5 days'
+        },
+        'mercury-finial': {
+          title: 'Fluted Mercury Finial Set', origin: 'Lauscha, Germany · Mouth-Blown Glass', category: 'Ornaments', price: 5290,
+          image: 'images/item_mercury_finial.jpg', inStock: true, onSale: true,
+          desc: 'Set of four mouth-blown glass tree finials silvered on the inside using traditional Thuringian mercury-glass technique and capped with aged brass.',
+          materials: 'Hand-blown soda-lime glass, brass caps', dispatch: 'Set of 4 (14 cm each) · Cushioned gift box'
+        },
+        'brass-star': {
+          title: 'Pierced Brass Moravian Star', origin: 'Herrnhut, Germany · Spun Brass & Silk', category: 'Ornaments', price: 3490,
+          image: 'images/item_brass_star.jpg', inStock: true, onSale: false,
+          desc: 'Twelve-pointed Moravian star pierced by hand to cast warm geometric light patterns across winter evenings, hung from crimson silk ribbon.',
+          materials: 'Unlacquered sheet brass, woven silk cord', dispatch: '18 cm diameter · Ships in 2–4 days'
+        },
+        'cedar-candles': {
+          title: 'Bayberry Taper & Chamberstick', origin: 'Vermont, USA · Hand-Dipped Beeswax', category: 'Gifts', price: 4490,
+          image: 'images/item_cedar_candles.jpg', inStock: true, onSale: false,
+          desc: 'Pair of slow-burning beeswax tapers scented with wild bayberry and cedarwood, paired with a heavy cast-brass ring-handle chamberstick.',
+          materials: 'Pure beeswax, bayberry wax, solid brass holder', dispatch: '2 tapers (25 cm) + holder · Gift-boxed'
+        },
+        'yule-horse': {
+          title: 'Hand-Carved Yule Horse', origin: 'Dalarna, Sweden · Painted Birchwood', category: 'Gifts', price: 7290,
+          image: 'images/item_yule_horse.jpg', inStock: false, onSale: false,
+          desc: 'Traditional Dala horse whittled from seasoned Swedish birch and hand-painted in heirloom crimson with floral kurbits motifs.',
+          materials: 'Carved Scandinavian birch, linseed oil pigments', dispatch: '16 cm tall · Currently sold out for Issue PS 01'
+        },
+        'darjeeling-chai-set': {
+          title: 'Darjeeling Chai & Brass Kettle', origin: 'Darjeeling, India · Spun Brass & Loose Leaf', category: 'Gifts', price: 2490,
+          image: 'images/item_darjeeling_chai.jpg', inStock: true, onSale: false,
+          desc: 'Winter-harvest Darjeeling spiced masala chai blended with green cardamom, cinnamon bark, and star anise, paired with a hammered brass kettle and ceramic kulhad.',
+          materials: 'Hammered brass kettle (600 ml), ceramic cup, 150 g loose tea', dispatch: 'Packed in cotton-lined tin · Ships in 2–3 days'
+        },
+        'jaipur-quilt-set': {
+          title: 'Jaipur Block-Print Stocking & Throw', origin: 'Jaipur, India · Hand-Printed Cotton', category: 'Gifts', price: 3290,
+          image: 'images/item_jaipur_quilt.jpg', inStock: true, onSale: true,
+          desc: 'Cozy winter-weight mulmul cotton throw and matching Christmas stocking hand-block-printed in crimson and forest motifs by Bagru artisans, finished with a brass bell.',
+          materials: '100% hand-block-printed cotton, cotton batting, brass bell', dispatch: 'Throw 140×200 cm + stocking · Ships in 2–3 days'
+        },
+        'kashmir-spice-box': {
+          title: 'Kashmiri Walnut Spice & Nutcracker Box', origin: 'Srinagar, India · Hand-Carved Walnut', category: 'Gifts', price: 4190,
+          image: 'images/item_kashmir_box.jpg', inStock: true, onSale: false,
+          desc: 'Heirloom seven-compartment spice and dry-fruit box carved from aged Kashmiri walnut wood with chinar leaf relief, paired with a matching walnut-and-brass nutcracker.',
+          materials: 'Seasoned Kashmiri walnut wood, antique brass clasp', dispatch: '22 cm diameter · Ships in 3–4 days'
+        }
+      };
+
+      const BAG_KEY = 'sc_bag_v1';
+      const id = new URLSearchParams(window.location.search).get('id');
+      const item = PRODUCTS[id] || PRODUCTS['nordmann-tree'];
+      const itemId = PRODUCTS[id] ? id : 'nordmann-tree';
+
+      function formatPrice(v) { return '\u20B9' + Math.round(v).toLocaleString('en-IN'); }
+      function loadBag() {
+        try {
+          const raw = localStorage.getItem(BAG_KEY);
+          if (!raw) return [{ id: 'nordmann-tree', qty: 1 }, { id: 'mercury-finial', qty: 1 }];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch { return []; }
+      }
+      function updateBagBadge() {
+        const total = loadBag().reduce((s, r) => s + r.qty, 0);
+        document.getElementById('bag-link').textContent = `Bag (${total})`;
+      }
+
+      document.title = `${item.title} — Santa Store`;
+      const img = document.getElementById('pd-image');
+      img.src = item.image;
+      img.alt = item.title;
+      if (!item.inStock) img.classList.add('grayscale', 'opacity-75');
+
+      const badge = document.getElementById('pd-badge');
+      if (item.onSale) {
+        badge.textContent = 'Sale';
+        badge.className = 'absolute top-3 left-3 bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm';
+        badge.hidden = false;
+      } else if (!item.inStock) {
+        badge.textContent = 'Out of Stock';
+        badge.className = 'absolute top-3 left-3 bg-light-surface text-light-on-surface border border-light-outline px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm';
+        badge.hidden = false;
+      }
+
+      document.getElementById('pd-caption').textContent = `${item.title} — Archival Plate`;
+      document.getElementById('pd-category').textContent = item.category;
+      document.getElementById('pd-origin').textContent = item.origin;
+      document.getElementById('pd-title').textContent = item.title;
+      document.getElementById('pd-price').textContent = formatPrice(item.price);
+      document.getElementById('pd-desc').textContent = item.desc;
+      document.getElementById('pd-materials').textContent = item.materials;
+      document.getElementById('pd-dispatch').textContent = item.dispatch;
+
+      let qty = 1;
+      const qtyVal = document.getElementById('qty-val');
+      const addBtn = document.getElementById('pd-add-btn');
+      const buyBtn = document.getElementById('pd-buy-btn');
+      function addCurrentToBag() {
+        const bag = loadBag();
+        const row = bag.find(r => r.id === itemId);
+        if (row) row.qty += qty; else bag.push({ id: itemId, qty });
+        try { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch {}
+        updateBagBadge();
+      }
+      if (!item.inStock) {
+        addBtn.disabled = true;
+        addBtn.textContent = 'Sold Out';
+        addBtn.className = 'flex-1 min-w-[160px] inline-flex items-center justify-center bg-light-surface-container text-light-on-surface-muted border border-light-outline rounded px-gutter-lg py-gutter-sm font-label text-label-lg cursor-not-allowed';
+        buyBtn.hidden = true;
+        document.getElementById('qty-dec').disabled = true;
+        document.getElementById('qty-inc').disabled = true;
+      } else {
+        document.getElementById('qty-dec').addEventListener('click', () => {
+          if (qty > 1) { qty--; qtyVal.textContent = qty; }
+        });
+        document.getElementById('qty-inc').addEventListener('click', () => {
+          qty++; qtyVal.textContent = qty;
+        });
+        addBtn.addEventListener('click', () => {
+          addCurrentToBag();
+          document.getElementById('pd-added-note').hidden = false;
+        });
+        buyBtn.addEventListener('click', () => {
+          addCurrentToBag();
+          window.location.href = 'checkout.html';
+        });
+      }
+      updateBagBadge();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('snowfall');
+      const ctx = canvas.getContext('2d');
+      let w, h, flakes;
+      const mouse = { x: -999, y: -999, vx: 0, vy: 0 };
+      const RADIUS = 160;
+      function makeFlake(x, y, vx, vy) {
+        const baseVy = 0.55 + Math.random() * 1.05;
+        return { x: x ?? Math.random() * w, y: y ?? Math.random() * h, r: 1.4 + Math.random() * 2.6, baseVy, vx: vx ?? (Math.random() - 0.5) * 0.4, vy: vy ?? baseVy, a: 0.5 + Math.random() * 0.45 };
+      }
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        flakes = Array.from({ length: Math.min(85, Math.floor(w / 14)) }, () => makeFlake());
+      }
+      window.addEventListener('mousemove', (e) => {
+        if (mouse.x > -500) {
+          mouse.vx = Math.max(-18, Math.min(18, (e.clientX - mouse.x) * 0.45));
+          mouse.vy = Math.max(-18, Math.min(18, (e.clientY - mouse.y) * 0.45));
+        }
+        mouse.x = e.clientX; mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+      window.addEventListener('click', (e) => {
+        for (let i = 0; i < 10; i++) {
+          const ang = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+          const spd = 2 + Math.random() * 3.5;
+          flakes.push(makeFlake(e.clientX, e.clientY, Math.cos(ang) * spd, Math.sin(ang) * spd - 1.5));
+        }
+        if (flakes.length > 150) flakes.splice(0, flakes.length - 150);
+      });
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        if (mouse.x > -500) {
+          const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, RADIUS);
+          g.addColorStop(0, 'rgba(255, 252, 245, 0.08)');
+          g.addColorStop(1, 'rgba(255, 252, 245, 0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mouse.x, mouse.y, RADIUS, 0, Math.PI * 2); ctx.fill();
+        }
+        for (const f of flakes) {
+          const dx = f.x - mouse.x, dy = f.y - mouse.y, dist = Math.hypot(dx, dy);
+          if (dist < RADIUS && dist > 0) {
+            const force = (RADIUS - dist) / RADIUS;
+            f.vx += (dx / dist) * force * 0.9 + mouse.vx * force * 0.14;
+            f.vy += (dy / dist) * force * 0.9 - force * 0.45 + mouse.vy * force * 0.14;
+          }
+          f.vx *= 0.96; f.vy += (f.baseVy - f.vy) * 0.025;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.25; f.y += f.vy;
+          if (f.y > h + 6) { f.y = -4; f.x = Math.random() * w; f.vy = f.baseVy; }
+          if (f.y < -20) { f.y = -4; f.vy = 0.2; }
+          if (f.x > w) f.x = 0; else if (f.x < 0) f.x = w;
+          ctx.fillStyle = `rgba(255, 252, 245, ${f.a})`;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        }
+        mouse.vx *= 0.85; mouse.vy *= 0.85;
+        requestAnimationFrame(tick);
+      }
+      window.addEventListener('resize', resize); resize(); tick();
+    })();
+  </script>
+</body></html>
